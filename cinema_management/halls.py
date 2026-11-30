@@ -28,7 +28,7 @@ def add_hall(halls):
         "id": hall_id,
         "name": name,
         "rows": int(rows),
-        "seats": int(seats)
+        "seats_per_row": int(seats)
     }
 
     halls.append(hall)
@@ -44,9 +44,12 @@ def show_halls(halls):
         return
 
     for hall in halls:
+        capacity = hall["rows"] * hall["seats_per_row"]
+
         print(
             f"ID: {hall['id']} | "
             f"Название: {hall['name']} | "
             f"Рядов: {hall['rows']} | "
-            f"Мест в ряду: {hall['seats']}"
+            f"Мест в ряду: {hall['seats_per_row']} | "
+            f"Вместимость: {capacity}"
         )
