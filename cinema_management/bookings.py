@@ -122,3 +122,37 @@ def show_bookings(bookings, sessions):
             f"Ряд: {booking['row']} | "
             f"Место: {booking['seat']}"
         )
+
+
+def cancel_booking(bookings):
+    print("\n=== отмена бронирования ===")
+
+    if not bookings:
+        print("Список бронирований пуст.")
+        return
+
+    print("\nсписок бронирований:")
+
+    for booking in bookings:
+        print(
+            f"ID: {booking['id']} | "
+            f"Клиент: {booking['customer_name']} | "
+            f"Ряд: {booking['row']} | "
+            f"Место: {booking['seat']}"
+        )
+
+    booking_id = input("\nВведите ID бронирования для отмены: ")
+
+    if not booking_id.isdigit():
+        print("Ошибка: ID должен быть числом.")
+        return
+
+    booking_id = int(booking_id)
+
+    for booking in bookings:
+        if booking["id"] == booking_id:
+            bookings.remove(booking)
+            print("Бронирование успешно отменено!")
+            return
+
+    print("Бронирование с таким ID не найдено.")
