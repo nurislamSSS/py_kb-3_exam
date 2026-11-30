@@ -93,3 +93,32 @@ def add_booking(bookings, sessions, halls):
 
     print("Бронирование успешно создано!")
     print(f"Номер бронирования: {booking_id}")
+
+
+def show_bookings(bookings, sessions):
+    print("\n=== список бронирований ===")
+
+    if not bookings:
+        print("Список бронирований пуст.")
+        return
+
+    for booking in bookings:
+        session_info = None
+
+        for session in sessions:
+            if session["id"] == booking["session_id"]:
+                session_info = session
+                break
+
+        if session_info is None:
+            continue
+
+        print(
+            f"ID бронирования: {booking['id']} | "
+            f"Клиент: {booking['customer_name']} | "
+            f"Фильм ID: {session_info['movie_id']} | "
+            f"Дата: {session_info['date']} | "
+            f"Время: {session_info['time']} | "
+            f"Ряд: {booking['row']} | "
+            f"Место: {booking['seat']}"
+        )
