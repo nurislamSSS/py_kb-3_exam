@@ -48,3 +48,27 @@ def show_movies(movies):
             f"Жанр: {movie['genre']} | "
             f"Продолжительность: {movie['duration']} мин."
         )
+
+
+def delete_movie(movies):
+    print("\n=== удаление фильма ===")
+
+    if not movies:
+        print("список фильмов пуст.")
+        return
+
+    movie_id = input("введите ID фильма для удаления: ")
+
+    if not movie_id.isdigit() or int(movie_id) <= 0:
+        print("ошибка: введите правильный ID.")
+        return
+
+    movie_id = int(movie_id)
+
+    for movie in movies:
+        if movie["id"] == movie_id:
+            movies.remove(movie)
+            print("фильм успешно удалён!")
+            return
+
+    print("фильм с таким ID не найден.")
